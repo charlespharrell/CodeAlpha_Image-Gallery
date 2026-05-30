@@ -1,0 +1,91 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+.container{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background-color: #0f1115;
+    padding: 20px 8%;
+}
+.gallery{
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px
+}
+.gallery img{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+.gallery img:hover{
+    transform: scale(1.05);
+}
+.lightbox{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.lightbox-img{
+    display: flex;
+    max-width: 70%;
+    min-height: 80vh;
+}
+.close{
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+.prev,
+.next{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+     transition: transform 0.2s ease;
+}
+.prev:hover,
+.next:hover{
+    transform: translateY(-50%) scale(1.2);
+}
+.prev{
+    left: 30px;
+}
+
+.next{
+    right: 30px;
+}
+@media (max-width:500px) {
+    .prev{
+    left: 10px;
+}
+
+.next{
+    right: 10px;
+}
+.lightbox-img{
+    display: flex;
+    max-width: 75%;
+    min-height: 50vh;
+}
+    
+}
